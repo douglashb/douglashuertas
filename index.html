@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Developer Portfolio — Your Name</title>
+  <meta name="description" content="A simple, elegant developer portfolio showcasing selected web projects with great attention to detail." />
+  <meta property="og:title" content="Developer Portfolio — Your Name" />
+  <meta property="og:description" content="A simple, elegant developer portfolio showcasing selected web projects." />
+  <meta property="og:type" content="website" />
+  <meta name="color-scheme" content="light dark" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>💠</text></svg>">
+  <style>
+    :root {
+      --bg: #ffffff;
+      --text: #0f172a; /* slate-900 */
+      --muted: #475569; /* slate-600 */
+      --card: #f8fafc; /* slate-50 */
+      --accent: #0ea5e9; /* sky-500 */
+      --ring: rgba(14,165,233,.25);
+      --border: #e2e8f0; /* slate-200 */
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b1220;
+        --text: #e5e7eb; /* slate-200 */
+        --muted: #9ca3af; /* slate-400 */
+        --card: #0f172a; /* slate-900 */
+        --accent: #38bdf8; /* sky-400 */
+        --ring: rgba(56,189,248,.25);
+        --border: #1f2937; /* gray-800 */
+      }
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; font: 16px/1.6 ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+      background: var(--bg); color: var(--text);
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1100px, 92%); margin: 0 auto; }
+
+    /* Header */
+    header {
+      position: sticky; top: 0; z-index: 10;
+      backdrop-filter: saturate(120%) blur(6px);
+      background: color-mix(in oklab, var(--bg) 86%, transparent);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; padding: .9rem 0; }
+    .brand { display: inline-flex; align-items: center; gap: .6rem; font-weight: 700; letter-spacing: .2px; }
+    .brand .dot { width: .75rem; height: .75rem; background: var(--accent); border-radius: 50%; box-shadow: 0 0 0 6px var(--ring); }
+    .nav a { opacity: .8; padding: .4rem .7rem; border-radius: .6rem; }
+    .nav a:hover, .nav a:focus { opacity: 1; outline: none; background: color-mix(in oklab, var(--card) 84%, transparent); }
+
+    /* Hero */
+    .hero { padding: 5rem 0 3rem; }
+    .hero h1 { font-size: clamp(2rem, 5vw, 3rem); line-height: 1.1; margin: 0 0 1rem; letter-spacing: .2px; }
+    .hero p { max-width: 62ch; color: var(--muted); margin: 0 0 1.5rem; }
+    .tags { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.25rem; }
+    .tag { border: 1px solid var(--border); background: var(--card); padding: .3rem .6rem; border-radius: .6rem; font-size: .9rem; }
+    .actions { display: flex; gap: .6rem; margin-top: 1.25rem; }
+    .btn { display: inline-flex; align-items: center; gap: .5rem; padding: .65rem .95rem; border-radius: .8rem; border: 1px solid var(--border); background: var(--card); transition: transform .12s ease, box-shadow .12s ease; }
+    .btn.primary { background: var(--text); color: var(--bg); border-color: transparent; }
+    .btn:hover { transform: translateY(-1px); box-shadow: 0 8px 20px -12px rgba(0,0,0,.4); }
+
+    /* Section headings */
+    .section { padding: 2.5rem 0; }
+    .section h2 { font-size: clamp(1.4rem, 3.2vw, 2rem); margin: 0 0 1rem; letter-spacing: .2px; }
+    .section p.lead { color: var(--muted); margin-top: 0; }
+
+    /* Projects grid */
+    .grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 1rem; }
+    .card {
+      grid-column: span 12;
+      background: var(--card); border: 1px solid var(--border); border-radius: 1rem; overflow: clip;
+      transition: transform .16s ease, box-shadow .16s ease, border-color .2s ease;
+    }
+    .card:hover { transform: translateY(-3px); box-shadow: 0 14px 30px -20px rgba(0,0,0,.6); border-color: color-mix(in oklab, var(--accent) 40%, var(--border)); }
+    .thumb { aspect-ratio: 16/9; background: linear-gradient(135deg, color-mix(in oklab, var(--accent) 15%, var(--bg)), var(--card)); display: grid; place-items: center; font-weight: 700; letter-spacing: .5px; }
+    .content { padding: 1rem; }
+    .content h3 { margin: .1rem 0 .35rem; font-size: 1.05rem; }
+    .content p { margin: 0; color: var(--muted); }
+    .meta { display: flex; align-items: center; justify-content: space-between; gap: .75rem; padding: .85rem 1rem 1rem; }
+    .meta .stack { display: flex; flex-wrap: wrap; gap: .35rem; font-size: .85rem; }
+    .chip { padding: .2rem .5rem; border-radius: .5rem; border: 1px solid var(--border); background: color-mix(in oklab, var(--card) 80%, transparent); }
+    .meta a { font-size: .9rem; opacity: .85; border-bottom: 1px dashed currentColor; }
+
+    @media (min-width: 740px) {
+      .card { grid-column: span 6; }
+    }
+    @media (min-width: 1040px) {
+      .card { grid-column: span 4; }
+    }
+
+    /* About */
+    .about {
+      display: grid; grid-template-columns: 1fr; gap: 1rem; align-items: start;
+      background: var(--card); border: 1px solid var(--border); border-radius: 1rem; padding: 1.2rem;
+    }
+    @media (min-width: 840px) {
+      .about { grid-template-columns: 1.2fr .8fr; }
+    }
+    .about h3 { margin-top: 0; }
+    .about p { margin: .25rem 0; color: var(--muted); }
+    .about .info { display: grid; gap: .35rem; }
+
+    /* Contact */
+    .contact {
+      display: grid; gap: .8rem; padding: 1.1rem; border: 1px solid var(--border); border-radius: 1rem; background: var(--card);
+    }
+    .field { display: grid; gap: .35rem; }
+    input, textarea {
+      width: 100%; padding: .7rem .85rem; border-radius: .7rem; border: 1px solid var(--border); background: transparent; color: var(--text);
+    }
+    input:focus, textarea:focus { outline: 2px solid var(--ring); border-color: var(--accent); }
+    textarea { min-height: 140px; resize: vertical; }
+
+    footer { padding: 3rem 0 5rem; color: var(--muted); text-align: center; }
+    .tiny { font-size: .9rem; }
+
+    /* Micro-details */
+    .kbd { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; border: 1px solid var(--border); border-bottom-width: 2px; padding: .1rem .35rem; border-radius: .35rem; background: color-mix(in oklab, var(--card) 85%, transparent); }
+  </style>
+</head>
+<body>
+<header>
+  <div class="container nav" role="navigation" aria-label="Main">
+    <a class="brand" href="#home" aria-label="Go to top"><span class="dot" aria-hidden="true"></span><span>Douglas Huertas</span></a>
+    <nav>
+      <a href="#projects">Projects</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+      <a href="https://github.com/douglashb" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main id="home" class="container">
+  <section class="hero" aria-label="Intro">
+    <h1>Building thoughtful web experiences</h1>
+    <p>Frontend-focused developer with a love for tiny details. Clean markup, accessible UI, and performance-first CSS. Below is a curated selection of recent work.</p>
+    <div class="tags" aria-label="Skills">
+      <span class="tag">PHP</span>
+      <span class="tag">WordPress</span>
+      <span class="tag">Laravel</span>
+      <span class="tag">Slim</span>
+      <span class="tag">JavaScript</span>
+      <span class="tag">Node JS</span>
+      <span class="tag">Express Js</span>
+      <span class="tag">React</span>
+      <span class="tag">jQuery</span>
+      <span class="tag">C#</span>
+      <span class="tag">Entity Framework</span>
+      <span class="tag">Dart</span>
+      <span class="tag">Flutter</span>
+      <span class="tag">HTML</span>
+      <span class="tag">CSS</span>
+      <span class="tag">Bootstrap</span>
+      <span class="tag">Uikit</span>
+      <span class="tag">Tailwindcss</span>
+
+
+    </div>
+    <div class="actions">
+      <a class="btn primary" href="#projects">View Projects</a>
+      <a class="btn" href="mailto:douglashuertas.b@gmail.com">Contact</a>
+    </div>
+  </section>
+
+  <section id="projects" class="section" aria-label="Projects">
+    <h2>Selected Projects</h2>
+    <p class="lead">A small collection focused on clarity, performance and tiny design details.</p>
+    <div class="grid">
+      <!-- PROJECT CARD -->
+      <article class="card" aria-label="Project 1">
+        <a href="https://www.talkinheads.net" target="_blank" rel="noopener" aria-label="Open project website">
+          <div class="thumb">Talkin Heads</div>
+        </a>
+        <div class="content">
+          <h3>Talking Heads — Beauty Salon</h3>
+          <p>A modern salon website presenting haircut and styling services with an elegant and welcoming design.</p>
+        </div>
+        <div class="meta">
+          <div class="stack">
+            <span class="chip">WordPress</span>
+            <span class="chip">HTML5</span>
+            <span class="chip">CSS</span>
+            <span class="chip">JavaScript</span>
+            <span class="chip">Elementor</span>
+            <span class="chip">WooCommerce</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Duplicate and customize more project cards as needed -->
+      <article class="card" aria-label="Project 2">
+        <a href="https://www.fersuc.com.gt" target="_blank" rel="noopener" aria-label="Open project website">
+          <div class="thumb">Fersuc Guatemala</div>
+        </a>
+        <div class="content">
+          <h3>Fersuc Guatemala — Metal curtains and doors</h3>
+          <p>A service-focused site offering integrated logistics and equipment maintenance solutions.</p>
+        </div>
+        <div class="meta">
+          <div class="stack">
+            <span class="chip">WordPress</span>
+            <span class="chip">HTML5</span>
+            <span class="chip">CSS</span>
+            <span class="chip">JavaScript</span>
+            <span class="chip">Elementor</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" aria-label="Project 3">
+        <a href="https://www.globalmoneyone.com/" target="_blank" rel="noopener" aria-label="Open project website">
+          <div class="thumb">Global Money One</div>
+        </a>
+        <div class="content">
+          <h3>Global Money One — Remittance and Prepaid card</h3>
+          <p>A financial services or fintech platform providing global money transfer or financial tools.</p>
+        </div>
+        <div class="meta">
+          <div class="stack">
+            <span class="chip">PHP</span>
+            <span class="chip">HTML5</span>
+            <span class="chip">CSS</span>
+            <span class="chip">JavaScript</span>
+            <span class="chip">jQuery</span>
+            <span class="chip">Bootstrap</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" aria-label="Project 2">
+        <a href="https://itexus.store/" target="_blank" rel="noopener" aria-label="Open project website">
+          <div class="thumb">Itexus</div>
+        </a>
+        <div class="content">
+          <h3>Itexus - Store</h3>
+          <p>A clean e-commerce storefront with intuitive navigation and modern design.</p>
+        </div>
+        <div class="meta">
+          <div class="stack">
+            <span class="chip">WordPress</span>
+            <span class="chip">HTML5</span>
+            <span class="chip">CSS</span>
+            <span class="chip">JavaScript</span>
+            <span class="chip">Elementor</span>
+            <span class="chip">WooCommerce</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" aria-label="Project 2">
+        <a href="https://legaltec.gt/index.php" target="_blank" rel="noopener" aria-label="Open project website">
+          <div class="thumb">Legaltec Guatemala</div>
+        </a>
+        <div class="content">
+          <h3>Legaltec Guatemala — Legal-tech consulting</h3>
+          <p>A professional site offering legal-tech consulting and streamlined client interactions.</p>
+        </div>
+        <div class="meta">
+          <div class="stack">
+            <span class="chip">PHP</span>
+            <span class="chip">HTML5</span>
+            <span class="chip">CSS</span>
+            <span class="chip">JavaScript</span>
+            <span class="chip">jQuery</span>
+            <span class="chip">Uikit</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" aria-label="Project 2">
+        <a href="https://atodoburrito.com/index.php" target="_blank" rel="noopener" aria-label="Open project website">
+          <div class="thumb">A Todo Burrito</div>
+        </a>
+        <div class="content">
+          <h3>A Todo Burrito — Restaurant</h3>
+          <p>A vibrant, user-friendly restaurant site featuring menu, location, and ordering info.</p>
+        </div>
+        <div class="meta">
+          <div class="stack">
+            <span class="chip">PHP</span>
+            <span class="chip">HTML5</span>
+            <span class="chip">CSS</span>
+            <span class="chip">JavaScript</span>
+            <span class="chip">jQuery</span>
+            <span class="chip">Uikit</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" aria-label="Project 2">
+        <a href="https://integracancerinstitute.com/" target="_blank" rel="noopener" aria-label="Open project website">
+          <div class="thumb">Integra Cancer Institute</div>
+        </a>
+        <div class="content">
+          <h3>Integra Cancer Institute — Healthcare</h3>
+          <p>A healthcare provider site emphasizing compassionate, multidisciplinary cancer care.</p>
+        </div>
+        <div class="meta">
+          <div class="stack">
+            <span class="chip">WordPress</span>
+            <span class="chip">HTML5</span>
+            <span class="chip">CSS</span>
+            <span class="chip">JavaScript</span>
+            <span class="chip">Elementor</span>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="about" class="section" aria-label="About">
+    <div class="about">
+      <div>
+        <h3>About</h3>
+        <p>Hi, I’m <strong>Douglas Huertas</strong>. I enjoy crafting quiet, reliable interfaces that feel effortless to use. I value accessibility, maintainability and small performance wins.</p>
+        <p>Beyond the web, I mentor juniors, contribute to open source, and explore typography and motion on the side.</p>
+      </div>
+      <div class="info">
+        <div><strong>Based in:</strong> Guatemala</div>
+        <div><strong>Focus:</strong> Backend, Frontend, UX engineering, WordPress</div>
+        <div><strong>Availability:</strong> Open to freelance/remote</div>
+        <div><strong>Email:</strong> <a href="mailto:douglashuertas.b@gmail.com">douglashuertas.b@gmail.com</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="section" aria-label="Contact">
+    <h2>Let’s work together</h2>
+    <p class="lead">Send an email with a short brief. Average response time: under 24 hours.</p>
+    <form class="contact" action="https://formspree.io/f/yourformid" method="POST">
+      <div class="field">
+        <label for="name">Name</label>
+        <input id="name" name="name" type="text" required>
+      </div>
+      <div class="field">
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" required>
+      </div>
+      <div class="field">
+        <label for="message">Message</label>
+        <textarea id="message" name="message" required></textarea>
+      </div>
+      <button class="btn primary" type="submit">Send</button>
+      <p class="tiny">This form uses Formspree. Replace the action URL with your own endpoint, or remove the form.</p>
+    </form>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="tiny">© <span id="year"></span> Your Name · Built with semantic HTML and a love for details · Press <span class="kbd">T</span> to toggle theme.</div>
+  </div>
+</footer>
+
+<script>
+  // Year stamp
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Theme toggle: cycles between system, light, dark
+  (function(){
+    const KEY = 'portfolio-theme';
+    const cycle = ['system','light','dark'];
+    function apply(mode){
+      document.documentElement.dataset.theme = mode;
+      if(mode==='light'){
+        document.documentElement.style.colorScheme = 'light';
+      } else if(mode==='dark'){
+        document.documentElement.style.colorScheme = 'dark';
+      } else {
+        document.documentElement.style.removeProperty('color-scheme');
+      }
+    }
+    function current(){ return localStorage.getItem(KEY) || 'system'; }
+    function next(){ const i = cycle.indexOf(current()); return cycle[(i+1)%cycle.length]; }
+    function set(mode){ localStorage.setItem(KEY, mode); apply(mode); }
+    // init
+    apply(current());
+    // toggle via keyboard T
+    document.addEventListener('keydown', (e)=>{ if(e.key==='t' || e.key==='T'){ set(next()); }});
+  })();
+</script>
+</body>
+</html>
